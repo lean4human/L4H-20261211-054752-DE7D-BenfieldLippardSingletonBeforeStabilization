@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054752-DE7D-BenfieldLippardSingletonBeforeStabilization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $j$, let $E_{k,j}$ be the set of positive integer offsets $s$ for which $j+s$ cannot be written as a sum of exactly $j$ positive integer $k$th powers. Let $B_k$ be the finite eventual value of $E_{k,j}$ as $j$ increases, and let $g(1,k)$ be the least positive $j$ such that $E_{k,j}=B_k$. The residual exceptions at term count $j$ are the offsets in $E_{k,j}\\setminus B_k$.\n\nThe conjecture asserts that for every integer $k\\ge 2$ with $k\\ne 4$, the set $E_{k,g(1,k)-1}\\setminus B_k$ contains exactly one element.",
+          "title": "Benfield–Lippard conjecture on the unique residual exception just before stabilization",
+          "value": "It asks whether exactly one positive offset first becomes representable at the term count where the exception set stabilizes, for every exponent in the stated range."
+        },
+        "zh": {
+          "statement": "对每个正整数 $j$，令 $E_{k,j}$ 为所有正整数偏移量 $s$ 的集合，其中 $j+s$ 无法写成恰好 $j$ 个正整数的 $k$ 次幂之和。令 $B_k$ 为 $E_{k,j}$ 随 $j$ 增大最终稳定到的有限集合，令 $g(1,k)$ 为使 $E_{k,j}=B_k$ 成立的最小正整数 $j$。项数为 $j$ 时的剩余例外集是 $E_{k,j}\\setminus B_k$。\n\n猜想断言，对每个满足 $k\\ge 2$ 且 $k\\ne 4$ 的整数 $k$，集合 $E_{k,g(1,k)-1}\\setminus B_k$ 恰含一个元素。",
+          "title": "Benfield–Lippard 关于稳定前一步剩余例外唯一性的猜想",
+          "value": "此猜想询问，在给定指数范围内，例外集达到稳定的那一项数是否恰有一个正偏移量首次可表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Section Ten, subsection One, Conjecture Ten dot Six and the preceding paragraph, printed page ten.",
+        "path": "README.md",
+        "prior_credit": "Benfield and Lippard formulated this conjecture. They credit A. A. Zenkin with the least term count convention and with finiteness of the exception sets at sufficiently large fixed term counts.",
+        "revision": "b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
+        "sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b"
+      },
+      "state": "preparing",
+      "target_digest": "018e12206c20acb8c7a60ca3aaf9e4bcf4f261eef2ea566f8b314749b500add3"
+    }
+  }
 }
