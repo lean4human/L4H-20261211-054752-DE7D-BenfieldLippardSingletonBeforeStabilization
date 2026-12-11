@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At offset zero the integer is the term count itself, represented by the corresponding number of ones. Offsets below zero are excluded by the paper.",
+      "clause": "positive-offset-exceptions",
+      "conclusion": "Absence of an exact power sum puts that offset into the complete positive-offset exception set before removal of its stable part.",
+      "definitions": "The paper takes a raw exception above the term count and subtracts the count. Lean reverses this by adding the positive offset to the count in the equation.",
+      "dependencies": "This correspondence uses the exact representation and offset definitions on page two and the indexed finite sum in the target.",
+      "hypotheses": "The offset and each chosen base must be strictly positive. The count is positive in the applications of this set definition.",
+      "nonvacuity": "A positive offset can genuinely fail representation. At one term, the integer two lies between the first and second permissible powers in the exponent range.",
+      "quantifiers": "For each fixed allowed exponent and term count, membership is checked for each natural offset and negates the existence of a representing choice of bases.",
+      "scope_and_credit": "Benfield and Lippard use these complete shifted exceptions to define their residual sets under the generalized Waring convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant function of value one represents the term count. Constant functions of value two also give legitimate representations where useful.",
+      "clause": "positive-bases-can-repeat",
+      "conclusion": "The power sum represents exactly the given term count of positive powers with all multiplicities retained.",
+      "definitions": "The indexed sum counts one power from every position. Any finite list of the prescribed length may be indexed this way, including lists with repeated entries.",
+      "dependencies": "The exact-length representation definition in Section One permits repetition and is implemented by a sum over all positions.",
+      "hypotheses": "Only positivity is imposed on values of the function, so distinct positions may have the same positive base.",
+      "nonvacuity": "Repeated bases really occur in the definition, as shown by the two equal bases that give the two-term representation used to bound the first stable count.",
+      "quantifiers": "One function supplies the base at each of the finitely many positions, and the positivity predicate applies to all of its values.",
+      "scope_and_credit": "This clause records the summand convention in the original paper and the wording of the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at the witness count holds by identity. At larger counts the clause requires equality with that same set.",
+      "clause": "finite-eventual-exception-set",
+      "conclusion": "The Lean conjunction asserts exactly the finite stable value and its persistence that the English and Chinese statements use.",
+      "definitions": "The set at the witness count serves as the finite eventual value named by the authors. Equality of sets includes every positive offset.",
+      "dependencies": "The fixed-length finiteness result in Theorem One dot One and the inclusion in Theorem Ten dot Nine give the two background facts.",
+      "hypotheses": "Zenkin gives a finite exception set for sufficiently large counts. The inclusion theorem gives a decreasing chain of sets as count increases.",
+      "nonvacuity": "After a finite set occurs in a decreasing chain, only finitely many strict decreases can follow, so the eventual finite value is attained.",
+      "quantifiers": "The existential stable count depends on the exponent, and the equality of exception sets is required for every count at or above that witness.",
+      "scope_and_credit": "The authors define the stable exception set in subsection Two of Section Ten and credit Zenkin for finiteness of the sufficiently late fixed-count sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponents at least two, doubling the power of two and subtracting one gives an integer strictly between the powers of two and three. The associated offset is represented at two terms by taking the power of two twice, so one term precedes stabilization.",
+      "clause": "first-positive-stabilization-count",
+      "conclusion": "All lower positive counts differ from the eventual set and all higher counts equal it, identifying the witness as the first stable count.",
+      "definitions": "The paper takes the first count with empty residual set. The eventual value is contained in every earlier set by descent, so emptiness is precisely equality.",
+      "dependencies": "The paper gives the least-count definition in subsection Four of Section Ten and the inclusion needed for the equivalence in subsection Two.",
+      "hypotheses": "The Lean witness is at least two and its minimality comparison runs over positive counts only, as required by the predecessor in the paper.",
+      "nonvacuity": "Finiteness and descent produce at least one positive stable count. Taking the least one makes the predecessor well defined by the two-term example.",
+      "quantifiers": "For each exponent the same witness determines the stable value and is tested against every strictly smaller positive count.",
+      "scope_and_credit": "The audit follows the definition attributed to Zenkin. The explicit numeric examples in the paper are unnecessary for identifying this witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed exponent is two. The exponent one is outside the setup, and exponent four lies outside the proposition by the explicit exception.",
+      "clause": "exponent-domain",
+      "conclusion": "Each allowed exponent must satisfy the existence and minimality of a stable count and the singleton conclusion at its predecessor.",
+      "definitions": "The exponent is fixed during the definition of missing offsets and while the term count varies. The same exponent is used in every summand.",
+      "dependencies": "The opening of the subsection and the preceding sentence to Conjecture Ten dot Six jointly fix the exponent domain.",
+      "hypotheses": "The lower bound of two follows the subsection setting. The exclusion of four is explicit in both the explanatory sentence and the numbered conjecture.",
+      "nonvacuity": "The domain contains two, three and every exponent from five onward, so the universal assertion has substantive instances.",
+      "quantifiers": "The quantifier covers every integer exponent at least two other than four. Within that range, integer exponents and their natural-number counterparts correspond uniquely.",
+      "scope_and_credit": "This is the exponent scope in Benfield and Lippard’s conjecture. The frozen natural-number encoding preserves the integer range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor is in the positive-count domain. Offsets surviving forever belong to the stable set and are excluded from the counted collection.",
+      "clause": "unique-residual-before-stabilization",
+      "conclusion": "The unique existential quantifier gives exactly one element in the same residual set specified immediately before Conjecture Ten dot Six.",
+      "definitions": "The residual exception set is the earlier complete shifted exception set with the stable set removed. Lean uses membership in the predecessor set and nonmembership in the stable set.",
+      "dependencies": "The preceding paragraph fixes the intended term-count index. The definitions in Sections One and Ten identify the exact residual set that is counted.",
+      "hypotheses": "The chosen count is positive and minimal, and its lower bound of two makes subtraction by one the intended positive predecessor.",
+      "nonvacuity": "At the predecessor minimality rules out equality with the stable set, and descent makes the earlier set contain the stable set, so there is a genuine remaining offset.",
+      "quantifiers": "For every allowed exponent, Lean requires one offset satisfying the two set membership conditions and identifies all offsets satisfying them with that witness.",
+      "scope_and_credit": "Benfield and Lippard ask for the singleton property at one fixed exponent at a time. The separately proved oscillation theorem compares stable cardinalities across exponents.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "022f5886280f198ec773de8b041af3726e96e6191fb0df283a62474974046b17",
+  "repository": "lean4human/L4H-20261211-054752-DE7D-BenfieldLippardSingletonBeforeStabilization",
+  "reviewer_operation": "site-review-c20cbObf0oHJfuTHKjLurz_Q-ShfpoewUJcp5vj8nAM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the exact positive-power representation with repetitions, the shift to positive offsets, the finite eventual exception set, and the first positive term count that attains it. The immediate prose on printed page ten fixes the term count at one less than its first stable value and keeps the exponent fixed. The six clauses also preserve the exponent range, its explicit exception and the full singleton claim on the residual set. The source propositions used for the stabilization background are stated on printed pages two and eleven, and page thirteen gives the least-count definition.",
+  "source_digest": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b",
+  "target_id": "proposition"
+}
