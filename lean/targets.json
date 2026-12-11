@@ -24,6 +24,30 @@
           "value": "此猜想询问，在给定指数范围内，例外集达到稳定的那一项数是否恰有一个正偏移量首次可表示。"
         }
       },
+      "review": {
+        "boundary_cases": "For any exponent at least two, doubling the power of two at that exponent and subtracting two gives a positive offset that is missing at one term and represented at two terms. Appending ones preserves the offset thereafter. The first stable count is therefore at least two, so its predecessor is a positive count.",
+        "correspondence": {
+          "conclusion": "For each allowed exponent, exactly one positive offset belongs to the exception set one term before the first stable term count and lies outside the finite stable set.",
+          "correspondence": "A function indexed by the term count encodes the exact number of positive bases. Its power sum equals the term count plus the offset whenever a representation exists. The unique existential quantifier expresses cardinality one for the stated set difference.",
+          "definitions": "Section One defines exact representations by positive powers and residual positive offsets. Section Ten defines the eventual exception set and the first positive term count with empty residual set.",
+          "hypotheses": "Both statements take every integer exponent starting at two and exclude four. Term counts in the definition are positive, and repeated positive bases are permitted in each sum.",
+          "reviewer": "site-review-c20cbObf0oHJfuTHKjLurz_Q-ShfpoewUJcp5vj8nAM",
+          "scope": "The frozen target expresses the standalone Conjecture Ten dot Six in the March 2025 version. The fixed upstream oscillation theorem concerns Conjecture Ten dot Five and supplies the finite stabilization component.",
+          "source_statement": "Section Ten, subsection One, states the singleton claim immediately before and in Conjecture Ten dot Six. The preceding sentence fixes the position of the term count in the printed notation."
+        },
+        "dependencies": "The paper credits Zenkin with eventual finiteness at fixed term counts, and the inclusion theorem in Section Ten gives descent by padding with a unit power. These facts justify the existence and identification of the finite stable value.",
+        "domains": "Lean uses natural numbers for the exponent, count, base and offset. The exponent lower bound and the positivity guards exactly capture the positive integer domains in the source. A count of zero plays no role in the conjecture.",
+        "evidence": {
+          "audit_sha256": "8ac5c2f17e8b04ae0abbdb96a9dd803b36ce9fd0ca49179708057ff600541223",
+          "owner_pull_request": 1,
+          "proposal_sha256": "022f5886280f198ec773de8b041af3726e96e6191fb0df283a62474974046b17"
+        },
+        "nonvacuity": "The exponent range includes squares and cubes. The descending finite tail has an attained first stable value, and minimality makes the preceding difference nonempty. The conjecture further requires uniqueness for that difference.",
+        "preparer": "site-publication-b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
+        "reviewer": "site-review-c20cbObf0oHJfuTHKjLurz_Q-ShfpoewUJcp5vj8nAM",
+        "source_sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b",
+        "target_digest": "018e12206c20acb8c7a60ca3aaf9e4bcf4f261eef2ea566f8b314749b500add3"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
         "sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "018e12206c20acb8c7a60ca3aaf9e4bcf4f261eef2ea566f8b314749b500add3"
     }
   }
