@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $j$, let $E_{k,j}$ be the set of positive integer offsets $s$ for which $j+s$ cannot be written as a sum of exactly $j$ positive integer $k$th powers.",
+      "id": "positive-offset-exceptions",
+      "lean_fragment": "{s : ℕ | 0 < s ∧\n        ¬ (∃ f : Fin j → ℕ,\n          (∀ i : Fin j, 0 < f i) ∧\n          j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ k))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive integer bases in a representation may repeat.",
+      "id": "positive-bases-can-repeat",
+      "lean_fragment": "∃ f : Fin j → ℕ,\n          (∀ i : Fin j, 0 < f i) ∧\n          j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the finite eventual value of $E_{k,j}$ as $j$ increases",
+      "id": "finite-eventual-exception-set",
+      "lean_fragment": "(missingOffsets g).Finite ∧\n      (∀ j : ℕ, g ≤ j → missingOffsets j = missingOffsets g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $g(1,k)$ be the least positive $j$ such that $E_{k,j}=B_k$.",
+      "id": "first-positive-stabilization-count",
+      "lean_fragment": "∃ g : ℕ, 2 ≤ g ∧\n      (missingOffsets g).Finite ∧\n      (∀ j : ℕ, g ≤ j → missingOffsets j = missingOffsets g) ∧\n      (∀ j : ℕ, 0 < j → j < g → missingOffsets j ≠ missingOffsets g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every integer $k\\ge 2$ with $k\\ne 4$",
+      "id": "exponent-domain",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → k ≠ 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residual exceptions at term count $j$ are the offsets in $E_{k,j}\\setminus B_k$.\n\nThe conjecture asserts that for every integer $k\\ge 2$ with $k\\ne 4$, the set $E_{k,g(1,k)-1}\\setminus B_k$ contains exactly one element.",
+      "id": "unique-residual-before-stabilization",
+      "lean_fragment": "∃! s : ℕ, s ∈ missingOffsets (g - 1) ∧ s ∉ missingOffsets g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines missing positive offsets by exact sums of positive integer powers. It specifies the finite stable exception set and the least term count attaining it, then requires a unique offset in the preceding exception set outside the stable set.",
+      "credit": "Brennan Benfield and Oliver Lippard posed Conjecture Ten dot Six in Integers that are not the sum of positive powers. They credit A. A. Zenkin with the least term count convention and the fixed-length finiteness result.",
+      "motivation": "The conjecture asks how the last residual exceptions disappear when the number of positive powers in an exact representation reaches its first stable value. It predicts that exactly one remaining positive offset becomes representable at that step.",
+      "statement": "For a positive integer $j$, let $E_{k,j}$ be the set of positive integer offsets $s$ for which $j+s$ cannot be written as a sum of exactly $j$ positive integer $k$th powers. Let $B_k$ be the finite eventual value of $E_{k,j}$ as $j$ increases, and let $g(1,k)$ be the least positive $j$ such that $E_{k,j}=B_k$. The residual exceptions at term count $j$ are the offsets in $E_{k,j}\\setminus B_k$.\n\nThe conjecture asserts that for every integer $k\\ge 2$ with $k\\ne 4$, the set $E_{k,g(1,k)-1}\\setminus B_k$ contains exactly one element.",
+      "title": "Benfield–Lippard conjecture on the unique residual exception just before stabilization"
+    },
+    "zh": {
+      "contribution": "Lean 用恰好给定项数的正整数幂之和定义不可表示的正偏移量，刻画有限稳定例外集及其首次达到的项数，并断言前一项数的例外集去掉稳定集后恰有一个成员。",
+      "credit": "Brennan Benfield 和 Oliver Lippard 在《不能表示为正整数幂之和的整数》中提出猜想十点六。他们将最小稳定项数的定义和足够大固定项数下的有限性结果归功于 A. A. Zenkin。",
+      "motivation": "猜想考察正整数幂的和达到最早稳定项数时，最后一批剩余例外如何消失。它断言这一步恰好有一个此前不可表示的正偏移量变得可以表示。",
+      "statement": "对每个正整数 $j$，令 $E_{k,j}$ 为所有正整数偏移量 $s$ 的集合，其中 $j+s$ 无法写成恰好 $j$ 个正整数的 $k$ 次幂之和。令 $B_k$ 为 $E_{k,j}$ 随 $j$ 增大最终稳定到的有限集合，令 $g(1,k)$ 为使 $E_{k,j}=B_k$ 成立的最小正整数 $j$。项数为 $j$ 时的剩余例外集是 $E_{k,j}\\setminus B_k$。\n\n猜想断言，对每个满足 $k\\ge 2$ 且 $k\\ne 4$ 的整数 $k$，集合 $E_{k,g(1,k)-1}\\setminus B_k$ 恰含一个元素。",
+      "title": "Benfield–Lippard 关于稳定前一步剩余例外唯一性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054752-DE7D-BenfieldLippardSingletonBeforeStabilization",
+  "review_scope": {
+    "boundary_cases": "For any exponent at least two, doubling the power of two at that exponent and subtracting two gives a positive offset that is missing at one term and represented at two terms. Appending ones preserves the offset thereafter. The first stable count is therefore at least two, so its predecessor is a positive count.",
+    "correspondence": {
+      "conclusion": "For each allowed exponent, exactly one positive offset belongs to the exception set one term before the first stable term count and lies outside the finite stable set.",
+      "correspondence": "A function indexed by the term count encodes the exact number of positive bases. Its power sum equals the term count plus the offset whenever a representation exists. The unique existential quantifier expresses cardinality one for the stated set difference.",
+      "definitions": "Section One defines exact representations by positive powers and residual positive offsets. Section Ten defines the eventual exception set and the first positive term count with empty residual set.",
+      "hypotheses": "Both statements take every integer exponent starting at two and exclude four. Term counts in the definition are positive, and repeated positive bases are permitted in each sum.",
+      "reviewer": "site-review-c20cbObf0oHJfuTHKjLurz_Q-ShfpoewUJcp5vj8nAM",
+      "scope": "The frozen target expresses the standalone Conjecture Ten dot Six in the March 2025 version. The fixed upstream oscillation theorem concerns Conjecture Ten dot Five and supplies the finite stabilization component.",
+      "source_statement": "Section Ten, subsection One, states the singleton claim immediately before and in Conjecture Ten dot Six. The preceding sentence fixes the position of the term count in the printed notation."
+    },
+    "dependencies": "The paper credits Zenkin with eventual finiteness at fixed term counts, and the inclusion theorem in Section Ten gives descent by padding with a unit power. These facts justify the existence and identification of the finite stable value.",
+    "domains": "Lean uses natural numbers for the exponent, count, base and offset. The exponent lower bound and the positivity guards exactly capture the positive integer domains in the source. A count of zero plays no role in the conjecture.",
+    "nonvacuity": "The exponent range includes squares and cubes. The descending finite tail has an attained first stable value, and minimality makes the preceding difference nonempty. The conjecture further requires uniqueness for that difference.",
+    "preparer": "site-publication-b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
+    "reviewer": "site-review-c20cbObf0oHJfuTHKjLurz_Q-ShfpoewUJcp5vj8nAM",
+    "source_sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b",
+    "target_digest": "018e12206c20acb8c7a60ca3aaf9e4bcf4f261eef2ea566f8b314749b500add3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Section Ten, subsection One, Conjecture Ten dot Six and the preceding paragraph, printed page ten.",
+    "path": "README.md",
+    "prior_credit": "Benfield and Lippard formulated this conjecture. They credit A. A. Zenkin with the least term count convention and with finiteness of the exception sets at sufficiently large fixed term counts.",
+    "revision": "b83dd2f74cd96f2cf9b3fb17e6a11413af2b867d",
+    "sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b"
+  },
+  "source_digest": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b",
+  "sources": {
+    "README.md": {
+      "sha256": "c592035f21f22d5cc02596ceaa23127b55346d4cca56cc3945610835bfbdab7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → k ≠ 4 →\n    let missingOffsets : ℕ → Set ℕ := fun j =>\n      {s : ℕ | 0 < s ∧\n        ¬ (∃ f : Fin j → ℕ,\n          (∀ i : Fin j, 0 < f i) ∧\n          j + s = Finset.sum Finset.univ (fun i : Fin j => f i ^ k))}\n    ∃ g : ℕ, 2 ≤ g ∧\n      (missingOffsets g).Finite ∧\n      (∀ j : ℕ, g ≤ j → missingOffsets j = missingOffsets g) ∧\n      (∀ j : ℕ, 0 < j → j < g → missingOffsets j ≠ missingOffsets g) ∧\n      ∃! s : ℕ, s ∈ missingOffsets (g - 1) ∧ s ∉ missingOffsets g\n",
+    "state": "preparing",
+    "target_digest": "018e12206c20acb8c7a60ca3aaf9e4bcf4f261eef2ea566f8b314749b500add3"
+  },
+  "target_id": "proposition"
+}
